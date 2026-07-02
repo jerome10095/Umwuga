@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #10192b;
+  --color-clay: #b54a1d;
+  --color-clay-dark: #923913;
+  --color-amber: #ffc93c;
+  --color-paper: #faf6ee;
+  --color-paper-dim: #efe7d3;
+  --color-sage: #1b6b45;
+  --color-rust: #5c3a21;
+  --color-sky: #0091d9;
+
+  /* Imigongo pattern palette (traditional black / white / earth-red) */
+  --color-imi-black: #1a1512;
+  --color-imi-white: #f5f0e6;
+  --color-imi-rust: #b5451b;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  margin: 0;
+}
+
+/* Torn-ticket edge, used as the signature motif on artisan cards */
+.ticket-edge {
+  position: relative;
+}
+.ticket-edge::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: radial-gradient(circle at 8px 0px, transparent 6px, var(--color-paper) 6.5px);
+  background-size: 16px 8px;
+  background-repeat: repeat-x;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 2px;
+}
+
+/* Gradient ring around verified artisan avatars — sky, sun, forest, echoing the flag */
+.verified-ring {
+  background: conic-gradient(from 180deg, var(--color-sky), var(--color-amber), var(--color-sage), var(--color-sky));
+  padding: 2.5px;
+  border-radius: 9999px;
+}
+
+/* Horizontal story/feed scrollers */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.flag-strip {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-sky) 0%,
+    var(--color-sky) 34%,
+    var(--color-amber) 34%,
+    var(--color-amber) 67%,
+    var(--color-sage) 67%,
+    var(--color-sage) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
